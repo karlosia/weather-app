@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  system-pogodowy :
+    build: .
+    container_name: monitor-Pogodowy
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  monitoring:
+    image: nicolargo/glances:latest
+    ports:
+      - "61208:61208"
+    environment:
+      - "GLANCES_OPT=-w"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+  logi:
+    image: amir20/dozzle:latest
+    ports:
+      - "8888:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
